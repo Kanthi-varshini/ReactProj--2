@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary:   #002FA7;
+  --color-primary-light: #1a47c8;
+  --color-primary-dim: #001f70;
+
+  --color-status-applied:   #002FA7;
+  --color-status-interview: #D97706;
+  --color-status-offer:     #16A34A;
+  --color-status-rejected:  #DC2626;
+
+  --color-surface:  #FFFFFF;
+  --color-canvas:   #F5F5F5;
+  --color-border:   #E5E5E5;
+  --color-border-strong: #171717;
+  --color-muted:    #737373;
+  --color-text:     #171717;
+
+  --font-heading: 'Outfit', sans-serif;
+  --font-body:    'IBM Plex Sans', sans-serif;
+  --font-mono:    'IBM Plex Mono', monospace;
+
+  --radius-none: 0px;
+}
+
+@layer base {
+  html { font-family: var(--font-body); }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+  code, pre, .font-mono { font-family: var(--font-mono); }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--color-canvas); }
+  ::-webkit-scrollbar-thumb { background: var(--color-border-strong); }
+}
+
+/* Utility classes that Tailwind won't auto-generate for CSS variables */
+.bg-primary { background-color: var(--color-primary); }
+.text-primary { color: var(--color-primary); }
+.border-primary { border-color: var(--color-primary); }
+.hover-bg-primary:hover { background-color: var(--color-primary-light); }
